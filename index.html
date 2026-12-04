@@ -14,7 +14,7 @@
      O QUE TROCAR (tudo aqui, num lugar só)
        window.CHECKOUT.basico   -> R$ 17,90 (só as fichas)
        window.CHECKOUT.completo -> R$ 27,90 (fichas + 3 bônus)
-       window.CHECKOUT.back     -> R$ 9,90 (back redirect: quem tenta sair da página vai para ele, com as UTMs).
+       window.CHECKOUT.back     -> R$ 9,90 (usado na /promo). Back redirect = window.LINK_SAIDA ('/promo'), com as UTMs.
                                    Enquanto não for https://..., o back redirect fica desligado.
      Os botões levam direto ao link (sem alerta). Com link https, as UTMs da URL vão junto.
      ============================================================ -->
@@ -26,6 +26,7 @@
     back:     'https://pay.wiapy.com/7k71YMyJ8eY'    // Wiapy, R$ 9,90
   };
   window.PIXEL_META_ID = '1860089291862646';
+  window.LINK_SAIDA = '/promo';   // back redirect: página de saída com o R$ 9,90 (o checkout de 9,90 fica no botão dela)
 </script>
 
 <!-- Pixel da Meta -->
@@ -68,8 +69,8 @@
   window.__indoParaCheckout = false;
   (function () {
     var q = location.search.replace('?', '');
-    var back = (window.CHECKOUT.back || '').trim();
-    if (!/^https?:/.test(back)) return; // desligado até ter o link real
+    var back = (window.LINK_SAIDA || '').trim(); // back redirect = página de saída /promo (R$ 9,90), não o checkout
+    if (!back) return;
     var url = back + (q ? (back.indexOf('?') > 0 ? '&' : '?') + q : '');
     history.pushState({}, '', location.href); history.pushState({}, '', location.href); history.pushState({}, '', location.href);
     window.addEventListener('popstate', function () { if (window.__indoParaCheckout) return; setTimeout(function () { location.href = url; }, 1); });
