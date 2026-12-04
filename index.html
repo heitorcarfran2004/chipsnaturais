@@ -1,0 +1,641 @@
+<!doctype html>
+<!-- LP "+100 Fichas Visuais de Chips Naturais Sem Óleo" (slug chips-naturais). PT-BR, mobile primeiro, Meta Ads. 04/12/2026.
+     Estrutura da memória pagina-low-ticket-direto-ao-ponto.md: topo com o produto + mockup · pra você que · benefícios ·
+     crocante sem óleo (5 trechos de vídeo + mecanismo em 2 linhas) · o que você recebe (lista + carrossel das fichas reais) ·
+     3 bônus · 2 planos · garantia · FAQ · botão final.
+     Base de código: funis/refri-kombucha. Imagens: fichas e bônus reais (Downloads/Chips Naturais/Entregavel), fotos e vídeos
+     UGC aprovados (Imagens UGC/entregavel) e takes orgânicos (editor-projetos/chips-tc/public/clips: o19, o14, o06). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     O QUE TROCAR (tudo aqui, num lugar só)
+       window.CHECKOUT.basico   -> R$ 17,90 (só as fichas)
+       window.CHECKOUT.completo -> R$ 27,90 (fichas + 3 bônus)
+       window.CHECKOUT.back     -> R$ 9,90 (back redirect: quem tenta sair da página vai para ele, com as UTMs).
+                                   Enquanto não for https://..., o back redirect fica desligado.
+     Os botões levam direto ao link (sem alerta). Com link https, as UTMs da URL vão junto.
+     ============================================================ -->
+<script>
+  window.PRECO = { basico: '17,90', completo: '27,90', ancora: '47' };
+  window.CHECKOUT = {
+    basico:   'https://pay.wiapy.com/R09JmmN45I9',   // Wiapy, R$ 17,90
+    completo: 'https://pay.wiapy.com/wRsj27MlUD',    // Wiapy, R$ 27,90
+    back:     'https://pay.wiapy.com/7k71YMyJ8eY'    // Wiapy, R$ 9,90
+  };
+  window.PIXEL_META_ID = '1860089291862646';
+</script>
+
+<!-- Pixel da Meta -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', window.PIXEL_META_ID);
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1860089291862646&ev=PageView&noscript=1"></noscript>
+<!-- UTMify: repasse de UTMs para os links -->
+<script>
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+</script>
+
+<title>+100 Fichas Visuais de Chips Naturais Sem Óleo</title>
+<meta name="description" content="Uma ficha por alimento, com o corte, a temperatura, o tempo e o ponto de tirar, na airfryer, no forno ou no desidratador. Chips crocante sem uma gota de óleo.">
+<meta name="theme-color" content="#E8801E">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="+100 Fichas Visuais de Chips Naturais Sem Óleo">
+<meta property="og:description" content="Batata, batata-doce, banana, mandioca, maçã e muito mais: o corte, os graus, o tempo e o ponto de cada chips.">
+<meta property="og:image" content="img/fichas/014.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23E8801E%22/%3E%3Cellipse cx=%2232%22 cy=%2233%22 rx=%2218%22 ry=%2215%22 fill=%22%23FFD27A%22/%3E%3Ccircle cx=%2226%22 cy=%2230%22 r=%222.5%22 fill=%22%23C9651A%22/%3E%3Ccircle cx=%2237%22 cy=%2236%22 r=%222%22 fill=%22%23C9651A%22/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlowc-800-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/nunito-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/fichas/014.webp" fetchpriority="high">
+
+<!-- back redirect + botões de compra -->
+<script>
+  window.__indoParaCheckout = false;
+  (function () {
+    var q = location.search.replace('?', '');
+    var back = (window.CHECKOUT.back || '').trim();
+    if (!/^https?:/.test(back)) return; // desligado até ter o link real
+    var url = back + (q ? (back.indexOf('?') > 0 ? '&' : '?') + q : '');
+    history.pushState({}, '', location.href); history.pushState({}, '', location.href); history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () { if (window.__indoParaCheckout) return; setTimeout(function () { location.href = url; }, 1); });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO[el.getAttribute('data-preco')]; });
+    var q = new URLSearchParams(location.search);
+    var comUtm = function (link) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); return u.toString(); };
+    // botões de compra: data-plano="basico|completo" -> vão direto ao link do window.CHECKOUT
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var plano = a.getAttribute('data-plano');
+      var link = (window.CHECKOUT[plano] || '').trim();
+      a.setAttribute('href', /^https?:/.test(link) ? comUtm(link) : link);
+      a.addEventListener('click', function () {
+        window.__indoParaCheckout = true;
+        if (window.fbq) fbq('track', 'InitiateCheckout', { value: parseFloat(window.PRECO[plano].replace(',', '.')), currency: 'BRL', content_name: 'Chips Naturais ' + plano });
+      });
+    });
+    // ESTE SELETOR ANDA JUNTO COM O GATEWAY (Wiapy). Trocou de gateway, troca aqui.
+    document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) { a.addEventListener('click', function () { window.__indoParaCheckout = true; }); });
+    // âncoras internas por scroll programático (não mexem no histórico)
+    document.querySelectorAll('.ir-ancora').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var alvo = document.getElementById((b.getAttribute('href') || '#planos').slice(1));
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+</script>
+
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlowc-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlowc-800-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/caveat-latin.woff2) format("woff2")}
+
+/* ============================================================
+   IDENTIDADE "FICHA DE CHIPS": a mesma paleta das fichas.
+   creme de papel, laranja de chips, verde de folha, marrom de tinta, vermelho dos alertas.
+   ============================================================ */
+:root{
+  --creme:#FBF4E6; --creme-2:#F3E6CC; --laranja:#E8801E; --laranja-esc:#C9651A; --dourado:#F6B23C;
+  --verde:#5B8A2E; --verde-esc:#3F6B1E; --verde-cl:#E7F0D9; --tinta:#2E2418; --tinta-2:#4A3B2A; --vermelho:#C8372D;
+  --cinza:#6B5B47; --linha:#E8D9BC;
+  --raio:20px; --sombra:0 14px 34px rgba(46,36,24,.13);
+  --tit:'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;
+  --txt:'Nunito','Segoe UI',system-ui,sans-serif;
+  --mao:'Caveat','Comic Sans MS',cursive;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--txt);color:var(--tinta);background:var(--creme);font-size:17px;line-height:1.5;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.estreito{max-width:760px}
+.centro{text-align:center}
+section{padding:56px 0;position:relative}
+h1,h2,h3{font-family:var(--tit);font-weight:800;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+h2{font-size:clamp(34px,8.6vw,54px);margin-bottom:12px}
+h3{font-size:23px;margin-bottom:4px}
+.lead{font-size:clamp(17px,4.4vw,20px);color:var(--cinza);max-width:680px}
+.centro .lead{margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:.06em;text-transform:uppercase;
+  color:#fff;background:var(--laranja);border-radius:99px;padding:6px 14px 6px 8px;margin-bottom:14px;box-shadow:0 4px 12px rgba(201,101,26,.25)}
+.tag i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--laranja);font-style:normal;font-size:13px}
+.tag.verde{background:var(--verde);box-shadow:0 4px 12px rgba(63,107,30,.25)}
+.tag.verde i{color:var(--verde)}
+.mao{font-family:var(--mao);font-weight:700}
+
+/* botões */
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--tit);font-weight:800;font-size:25px;letter-spacing:.03em;text-transform:uppercase;
+  background:linear-gradient(180deg,#7CB342 0%,#5B8A2E 55%,#4C7A24 100%);color:#fff;text-decoration:none;border-radius:16px;
+  padding:16px 24px 14px;box-shadow:0 6px 0 #355A17,0 16px 30px rgba(63,107,30,.32);transition:transform .12s, box-shadow .12s;text-align:center;line-height:1.05;position:relative;overflow:hidden}
+.btn small{font-family:var(--txt);font-weight:800;font-size:13.5px;letter-spacing:0;text-transform:none;opacity:.95;margin-top:4px}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:brilho 3.2s ease-in-out infinite}
+@keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #355A17,0 6px 14px rgba(63,107,30,.3)}
+.btn.full{width:100%}
+.btn.sec{background:#fff;color:var(--tinta);box-shadow:0 5px 0 #D9C7A3,0 10px 22px rgba(46,36,24,.08);border:2px solid var(--linha)}
+.btn.sec::after{display:none}
+.selos{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--cinza)}
+
+/* ============ FAIXA ============ */
+.faixa{background:var(--vermelho);color:#fff;text-align:center;padding:8px 14px;font-size:13px;font-weight:800;letter-spacing:.02em}
+.faixa b{text-transform:uppercase;letter-spacing:.1em}
+
+/* ============ HERO ============ */
+.hero{background:radial-gradient(80% 55% at 85% 8%,#FFE2B8 0%,transparent 60%),linear-gradient(180deg,#FFF6E6 0%,var(--creme) 100%);padding:26px 0 30px;overflow:hidden}
+.hero .grid{display:grid;gap:16px;align-items:center}
+.tag-hero{display:flex;width:fit-content;margin:0 auto 12px}
+.hero h1{font-size:clamp(46px,12.6vw,78px);color:var(--tinta);margin:0 0 12px;text-align:center}
+.hero h1 .n{color:var(--laranja);display:inline-block;transform:rotate(-3deg)}
+.hero h1 .v{color:var(--verde)}
+.hero .sub{font-size:clamp(17px,4.5vw,20px);color:var(--tinta-2);max-width:560px;text-align:center;margin:0 auto}
+.hero .sub b{color:var(--tinta)}
+/* mockup: leque de fichas reais */
+.leque{position:relative;width:100%;height:clamp(330px,98vw,470px);margin:6px auto 0;max-width:520px}
+.leque img{position:absolute;top:0;left:50%;width:58%;height:auto;border-radius:8px;border:3px solid #fff;box-shadow:0 18px 36px rgba(46,36,24,.25)}
+.leque img:nth-child(1){transform:translateX(-90%) rotate(-10deg) translateY(30px);z-index:1}
+.leque img:nth-child(2){transform:translateX(-10%) rotate(9deg) translateY(30px);z-index:2}
+.leque img:nth-child(3){transform:translateX(-50%);z-index:3}
+.selo-100{position:absolute;right:2%;bottom:6%;z-index:5;width:104px;height:104px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;text-align:center;
+  font:800 19px/1 var(--tit);text-transform:uppercase;transform:rotate(-10deg);box-shadow:0 10px 20px rgba(0,0,0,.2);border:4px dashed #fff;padding:8px}
+.selo-100 b{display:block;font-size:38px}
+.checks{list-style:none;display:grid;gap:8px;margin:18px auto 6px;max-width:460px}
+.checks li{display:flex;gap:10px;align-items:center;font-weight:800;font-size:16.5px}
+.bola{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font:900 14px var(--txt);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--verde)}
+.cta-hero{max-width:460px;margin:18px auto 0}
+@media (min-width:900px){
+  .hero{padding:48px 0 44px}
+  .hero .grid{grid-template-columns:1fr 1fr;grid-template-areas:"t1 mk" "t2 mk";column-gap:44px;row-gap:0;align-items:start}
+  .hero .t1{grid-area:t1;align-self:end}.hero .t2{grid-area:t2}.hero .leque{grid-area:mk;align-self:center;margin:0 auto;width:100%;height:500px}.hero .leque img{width:52%}.hero h1{font-size:68px}
+  .hero h1,.hero .sub{text-align:left;margin-left:0}.tag-hero{margin-left:0}
+  .checks,.cta-hero{margin-left:0}
+}
+
+/* ============ PRA VOCÊ QUE ============ */
+.pravoce{background:#fff}
+.lista-pv{display:grid;gap:12px;margin-top:24px}
+@media (min-width:820px){.lista-pv{grid-template-columns:repeat(2,1fr)}}
+.pv{display:flex;gap:14px;align-items:flex-start;background:var(--creme);border-radius:18px;padding:15px 16px 14px;border:2px solid var(--linha)}
+.pv .e{flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 10px rgba(46,36,24,.1)}
+.pv p{font-size:16.5px;line-height:1.4}
+.pv p b{font-weight:900}
+.pv .q{display:block;font-family:var(--mao);font-size:21px;color:var(--laranja-esc);margin-top:3px;line-height:1.1}
+
+/* ============ BENEFÍCIOS ============ */
+.beneficios{background:var(--verde);color:#fff}
+.beneficios h2{color:#fff}
+.ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+@media (min-width:820px){.ben-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.ben{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:16px 14px}
+.ben .e{font-size:30px;line-height:1;margin-bottom:8px}
+.ben h3{font-size:22px;color:#fff;margin-bottom:4px}
+.ben p{font-size:14.5px;color:#EEF6E4;line-height:1.35}
+
+/* ============ CROCANTE SEM ÓLEO ============ */
+.crocante{background:var(--tinta);color:#fff;overflow:hidden}
+.crocante h2{color:#fff}
+.crocante h2 em{font-style:normal;color:var(--dourado)}
+.passos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 18px 10px;margin:0 -18px;scrollbar-width:none}
+.passos::-webkit-scrollbar{display:none}
+.passo{flex:0 0 62%;max-width:240px;scroll-snap-align:center;position:relative}
+@media (min-width:900px){.passos{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;margin:0;padding:28px 0 10px}.passo{max-width:none}}
+.passo .vid{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#3A2E20;box-shadow:0 12px 26px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.12)}
+.passo video{width:100%;height:100%;object-fit:cover}
+.passo .n{position:absolute;left:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;font:800 21px var(--tit);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.passo p{font-weight:800;font-size:15.5px;margin-top:10px;line-height:1.3;color:#F3E9D8}
+.dica-arrasta{font-size:13px;color:#B9A88E;text-align:center;margin-top:4px}
+@media (min-width:900px){.dica-arrasta{display:none}}
+.segredo{margin:24px auto 0;max-width:760px;background:#3A2E20;border:2px dashed rgba(246,178,60,.6);border-radius:20px;padding:20px 20px 18px;display:flex;gap:16px;align-items:flex-start}
+.segredo .ic{flex:0 0 54px;width:54px;height:54px;border-radius:50%;background:var(--dourado);display:grid;place-items:center;font-size:28px}
+.segredo h3{color:var(--dourado);font-size:26px}
+.segredo p{color:#EADFCB;font-size:16px}
+.creditos{font-size:11.5px;color:#8F7E66;text-align:center;margin-top:14px}
+
+/* ============ O QUE VOCÊ RECEBE ============ */
+.recebe{background:var(--creme)}
+.recebe-grid{display:grid;gap:26px;align-items:start;margin-top:22px}
+@media (min-width:900px){.recebe-grid{grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}}
+.lista-recebe{list-style:none;background:#fff;border-radius:var(--raio);padding:8px 18px;box-shadow:var(--sombra)}
+.lista-recebe li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:2px dashed var(--linha);font-size:16.5px;line-height:1.4}
+.lista-recebe li:last-child{border-bottom:0}
+.lista-recebe b{font-weight:900}
+.lista-recebe .bola{margin-top:1px}
+.carrossel{position:relative;min-width:0}
+.selo-wrap{text-align:center;margin:4px 0 18px}
+.selo-pag{display:inline-block;background:var(--laranja);color:#fff;font:800 19px var(--tit);text-transform:uppercase;letter-spacing:.04em;padding:7px 16px;border-radius:12px;box-shadow:0 6px 14px rgba(201,101,26,.3)}
+.trilho{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.trilho::-webkit-scrollbar{display:none}
+.esteira{display:flex;gap:14px;width:max-content}
+.pagina{flex:0 0 auto;width:min(68vw,270px);cursor:zoom-in}
+.pagina img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 12px 24px rgba(46,36,24,.18);border:3px solid #fff}
+.foto-uso{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.foto-uso img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 8px 18px rgba(46,36,24,.15)}
+.foto-uso-leg{text-align:center;font-family:var(--mao);font-size:23px;color:var(--laranja-esc);margin-top:8px}
+
+/* ============ BÔNUS ============ */
+.bonus{background:#fff}
+.bon-grid{display:grid;gap:16px;margin-top:24px}
+@media (min-width:820px){.bon-grid{grid-template-columns:repeat(3,1fr)}}
+.bon{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;background:var(--creme);border-radius:var(--raio);padding:14px;border:2px solid var(--linha)}
+@media (min-width:820px){.bon{grid-template-columns:1fr;text-align:center;padding:18px 18px 20px}.bon img{margin:0 auto;max-width:220px}}
+.bon img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 20px rgba(46,36,24,.2);transform:rotate(-2deg);border:2px solid #fff}
+.bon .fita{display:inline-block;background:var(--verde);color:#fff;font:800 15px var(--tit);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;margin-bottom:6px}
+.bon h3{font-size:24px}
+.bon p{font-size:15px;color:var(--cinza);line-height:1.35}
+
+/* ============ PLANOS ============ */
+.planos{background:linear-gradient(180deg,var(--creme) 0%,#FCE8C8 100%)}
+.planos-grid{display:grid;gap:24px;margin-top:30px;align-items:start}
+@media (min-width:860px){.planos-grid{grid-template-columns:1fr 1.12fr}}
+.plano{background:#fff;border-radius:24px;padding:26px 22px 22px;box-shadow:var(--sombra);position:relative;border:2px solid var(--linha)}
+.plano.top{border:3px solid var(--laranja);box-shadow:0 24px 50px rgba(201,101,26,.22);padding-top:34px}
+.plano .fita{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--laranja);color:#fff;font:800 18px var(--tit);text-transform:uppercase;letter-spacing:.05em;padding:6px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 14px rgba(201,101,26,.35)}
+.plano .nome{font:800 30px var(--tit);text-transform:uppercase;color:var(--verde-esc)}
+.plano .desc{font-size:14.5px;color:var(--cinza);margin-bottom:4px}
+.plano .de{font-size:16px;color:var(--cinza);font-weight:800;margin-top:6px}
+.plano .de s{text-decoration-color:var(--vermelho);text-decoration-thickness:2px}
+.plano .preco{font-family:var(--tit);font-weight:800;font-size:66px;line-height:1;color:var(--tinta);margin:4px 0 2px}
+.plano .preco small{font-size:28px;vertical-align:top;margin-right:3px;color:var(--cinza)}
+.plano.top .preco{color:var(--laranja-esc)}
+.plano .unico{font-size:13.5px;color:var(--cinza);margin-bottom:14px;font-weight:700}
+.plano ul{list-style:none;margin:0 0 18px}
+.plano li{display:flex;gap:10px;padding:7px 0;font-size:15.5px;align-items:flex-start;line-height:1.35}
+.plano li .ok{flex:0 0 22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.plano li .no{flex:0 0 22px;height:22px;border-radius:50%;background:#EFE7D8;color:#B3A58F;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.plano li.fora{color:#B3A58F;text-decoration:line-through}
+.plano li.bb .ok{background:var(--laranja)}
+.aviso-baixo{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px;font-weight:700}
+
+/* ============ GARANTIA ============ */
+.garantia{background:#fff}
+.gar-box{display:grid;gap:18px;align-items:center;background:var(--creme);border-radius:var(--raio);padding:24px 22px;border:2px solid var(--linha)}
+@media (min-width:720px){.gar-box{grid-template-columns:auto 1fr;padding:30px}}
+.selo-g{width:132px;height:132px;border-radius:50%;margin:0 auto;display:grid;place-items:center;text-align:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#7CB342,var(--verde) 55%,var(--verde-esc));box-shadow:0 0 0 7px #fff,0 0 0 10px var(--verde),0 14px 26px rgba(63,107,30,.3)}
+.selo-g b{display:block;font:800 54px/1 var(--tit)}
+.selo-g span{font:800 16px/1.05 var(--tit);text-transform:uppercase}
+.gar-box h2{font-size:clamp(30px,7vw,40px)}
+
+/* ============ FAQ ============ */
+.faq{background:var(--creme)}
+.faq details{background:#fff;border-radius:16px;margin:10px 0;box-shadow:0 3px 10px rgba(46,36,24,.06);overflow:hidden;border:2px solid transparent}
+.faq details[open]{border-color:var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 50px 16px 18px;font-weight:900;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;font:800 22px/1 var(--tit)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 16px;color:var(--tinta-2);font-size:16px}
+
+/* ============ FINAL / RODAPÉ ============ */
+.final{background:var(--laranja);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .mini-mock{max-width:300px;width:78%;margin:8px auto 22px;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);border:4px solid #fff}
+footer{background:var(--tinta);color:#B9A88E;font-size:12.5px;text-align:center;padding:26px 18px 30px;display:grid;gap:6px}
+footer b{color:#fff}
+
+/* zoom das fichas */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(30,22,14,.92);display:none;align-items:center;justify-content:center;padding:18px}
+.lb.on{display:flex}
+.lb img{max-height:92vh;width:auto;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:12px;right:12px;background:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:900;cursor:pointer}
+
+/* entrada suave */
+.surge{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.surge.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.surge{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="faixa"><b>Oferta de hoje</b> · preço promocional válido até <span id="fx-data">hoje</span></div>
+<script>(function(){var m=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],d=new Date();document.getElementById("fx-data").textContent=d.getDate()+" de "+m[d.getMonth()];})();</script>
+
+<main>
+<!-- ============ 1. TOPO ============ -->
+<section class="hero">
+  <div class="wrap grid">
+    <div class="t1">
+      <span class="tag tag-hero"><i>✓</i>Chips crocante, sem uma gota de óleo</span>
+      <h1><span class="n">+100</span> Fichas Visuais de Chips Naturais <span class="v">Sem Óleo</span></h1>
+      <p class="sub">Uma ficha por alimento, com <b>o corte, a temperatura, o tempo e o ponto de tirar</b>, na airfryer, no forno ou no desidratador.</p>
+    </div>
+    <div class="leque" aria-label="Fichas de chips de batata, banana e batata-doce">
+      <img src="img/fichas/001.webp" width="640" height="905" alt="Ficha da Batata Chips Lisa">
+      <img src="img/fichas/062.webp" width="640" height="905" alt="Ficha da Banana Madura em Rodelas">
+      <img src="img/fichas/014.webp" width="640" height="905" alt="Ficha da Batata-Doce Chips Lisa">
+      <div class="selo-100"><div><b>+100</b>fichas</div></div>
+    </div>
+    <div class="t2">
+      <div class="cta-hero"><a href="#planos" class="btn full ir-ancora">QUERO AS +100 FICHAS</a></div>
+      <ul class="checks">
+        <li><span class="bola">✓</span>Batata, batata-doce, banana, mandioca, maçã e muito mais</li>
+        <li><span class="bola">✓</span>Airfryer, forno e desidratador em cada ficha</li>
+        <li><span class="bola">✓</span>No seu celular logo depois da compra</li>
+        <li><span class="bola">★</span>No completo: tabela de bolso, lancheira e temperos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PRA VOCÊ QUE ============ -->
+<section class="pravoce">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag verde"><i>👋</i>Essas fichas são</span>
+      <h2>Pra você que…</h2>
+    </div>
+    <div class="lista-pv">
+      <div class="pv surge"><div class="e">👦</div><p><b>Tem filho que pede salgadinho todo dia</b> e queria mandar na lancheira um chips feito por você.<span class="q">"produtos super industrializados nas lancheiras"</span></p></div>
+      <div class="pv surge"><div class="e">🍟</div><p><b>Tem airfryer e só usa pra batata congelada e frango</b>, porque não sabe o tempo e os graus.<span class="q">"qnt tempo e graus na ayr f?"</span></p></div>
+      <div class="pv surge"><div class="e">🫒</div><p><b>Quer comer com menos óleo</b>, sem abrir mão de um petisco crocante.<span class="q">"comprei pra comer uma comida mais saudável e tá na mesma"</span></p></div>
+      <div class="pv surge"><div class="e">😩</div><p><b>Já tentou e ficou mole, ou queimou</b>, e nunca entendeu onde errou.<span class="q">"sempre as batatas ficam moles, nunca crocantes"</span></p></div>
+      <div class="pv surge"><div class="e">💸</div><p><b>Gasta R$ 8 num pacote que vem só vento</b>, com meia dúzia de chips no fundo.<span class="q">"melhor pagar 8 reais em kilo de batata e fazer"</span></p></div>
+      <div class="pv surge"><div class="e">🍌</div><p><b>Joga fora banana preta e batata-doce esquecida</b> que podiam virar o lanche da semana.</p></div>
+      <div class="pv surge"><div class="e">📱</div><p><b>Cansou de caçar receita em vídeo</b>: cada um fala um tempo e uma temperatura.<span class="q">"esse já é o décimo vídeo caçando como fazer batata chips"</span></p></div>
+      <div class="pv surge"><div class="e">🫙</div><p><b>Quer chips que fica sequinho no pote</b> por dias, e não murcho no dia seguinte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BENEFÍCIOS ============ -->
+<section class="beneficios">
+  <div class="wrap">
+    <div class="centro surge"><h2>Chips de verdade,<br>feito na sua cozinha</h2></div>
+    <div class="ben-grid">
+      <div class="ben surge"><div class="e">💧</div><h3>Crocante sem óleo</h3><p>O calor tira a água da fatia e ela estala. Sem fritura.</p></div>
+      <div class="ben surge"><div class="e">🎯</div><h3>O ponto certo</h3><p>Cada ficha mostra a hora de tirar: nem mole, nem queimado.</p></div>
+      <div class="ben surge"><div class="e">⏱️</div><h3>5 min de preparo</h3><p>Você corta e arruma. O aparelho faz o resto.</p></div>
+      <div class="ben surge"><div class="e">🔌</div><h3>3 aparelhos</h3><p>Airfryer, forno e desidratador, com °C e tempo de cada um.</p></div>
+      <div class="ben surge"><div class="e">💰</div><h3>Mais barato</h3><p>Com o preço de um pacote de vento, você faz uma bacia.</p></div>
+      <div class="ben surge"><div class="e">🫙</div><h3>Dura no pote</h3><p>Como esfriar e guardar pra continuar crocante por dias.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CROCANTE SEM ÓLEO (quebra de objeção visual) ============ -->
+<section class="crocante" id="crocante">
+  <div class="wrap">
+    <div class="centro surge">
+      <h2>Fica crocante mesmo?<br><em>Olha só.</em></h2>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="vid"><video src="img/vid/1-airfryer.mp4" poster="img/vid/1-airfryer.jpg" muted loop playsinline preload="none" aria-label="Chips de batata-doce saindo sequinhos da airfryer"></video><span class="n">1</span></div><p>Sai da airfryer sequinho</p></div>
+      <div class="passo"><div class="vid"><video src="img/vid/2-estala.mp4" poster="img/vid/2-estala.jpg" muted loop playsinline preload="none" aria-label="Mão segurando um chips crocante em cima da ficha da batata"></video><span class="n">2</span></div><p>Firme na mão, sem óleo</p></div>
+      <div class="passo"><div class="vid"><video src="img/vid/3-bacia.mp4" poster="img/vid/3-bacia.jpg" muted loop playsinline preload="none" aria-label="Bacia cheia de chips de batata"></video><span class="n">3</span></div><p>Uma bacia com poucas batatas</p></div>
+      <div class="passo"><div class="vid"><video src="img/vid/4-ficha.mp4" poster="img/vid/4-ficha.jpg" muted loop playsinline preload="none" aria-label="Dedo seguindo a ficha da batata-doce com canela"></video><span class="n">4</span></div><p>A ficha diz o corte, os graus e o ponto</p></div>
+      <div class="passo"><div class="vid"><video src="img/vid/5-pote.mp4" poster="img/vid/5-pote.jpg" muted loop playsinline preload="none" aria-label="Chips de banana prontos para o pote"></video><span class="n">5</span></div><p>E vai pro pote do lanche</p></div>
+    </div>
+    <p class="dica-arrasta">arraste para o lado ➜</p>
+    <div class="segredo surge">
+      <div class="ic">💧</div>
+      <div>
+        <h3>A crocância vem de tirar a água, não do óleo</h3>
+        <p>Fatia fina e calor no ponto secam o alimento até ele estalar. Por isso cada ficha traz o corte, a temperatura e o tempo certos de cada alimento.</p>
+      </div>
+    </div>
+    <p class="creditos">Os trechos 1, 3 e 5 são ilustrativos, de vídeos públicos de chips caseiro.</p>
+  </div>
+</section>
+
+<!-- ============ 5. O QUE VOCÊ RECEBE ============ -->
+<section class="recebe" id="recebe">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag"><i>📦</i>O que você recebe</span>
+      <h2>+100 fichas, uma pra<br>cada alimento</h2>
+    </div>
+    <div class="recebe-grid">
+      <ul class="lista-recebe surge">
+        <li><span class="bola">✓</span><span><b>+100 fichas visuais de chips naturais</b>, uma página por alimento</span></li>
+        <li><span class="bola">✓</span><span><b>Raízes, legumes e frutas:</b> batata, batata-doce, mandioca, banana, maçã, coco, abobrinha, beterraba, morango e muito mais</span></li>
+        <li><span class="bola">✓</span><span><b>Versões temperadas:</b> páprica, lemon pepper, alho e ervas, canela, cacau…</span></li>
+        <li><span class="bola">✓</span><span><b>Em cada ficha:</b> corte, temperatura e tempo na airfryer, no forno e no desidratador, e o ponto ideal de tirar</span></li>
+        <li><span class="bola">✓</span><span><b>Como guardar</b> pra durar crocante no pote</span></li>
+        <li><span class="bola">✓</span><span><b>Abre no celular</b> e dá pra imprimir e deixar na cozinha</span></li>
+      </ul>
+      <div class="carrossel surge">
+        <div class="selo-wrap"><span class="selo-pag">Veja as fichas por dentro</span></div>
+        <div class="trilho" id="trilho">
+          <div class="esteira" id="esteira">
+            <div class="pagina"><img src="img/fichas/001.webp" width="640" height="905" alt="Ficha 01: Batata Chips Lisa" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/019.webp" width="640" height="905" alt="Ficha 19: Batata-Doce com Canela" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/062.webp" width="640" height="905" alt="Ficha 62: Banana Madura em Rodelas" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/026.webp" width="640" height="905" alt="Ficha 26: Mandioca em Rodelas" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/075.webp" width="640" height="905" alt="Ficha 75: Maçã com Canela" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/039.webp" width="640" height="905" alt="Ficha 39: Cenoura em Rodelas" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/004.webp" width="640" height="905" alt="Ficha 04: Batata com Páprica Defumada" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/045.webp" width="640" height="905" alt="Ficha 45: Abobrinha com Sal" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/082.webp" width="640" height="905" alt="Ficha 82: Coco em Lascas" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/037.webp" width="640" height="905" alt="Ficha 37: Beterraba" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/087.webp" width="640" height="905" alt="Ficha 87: Morango" loading="lazy"></div>
+            <div class="pagina"><img src="img/fichas/014.webp" width="640" height="905" alt="Ficha 14: Batata-Doce Chips Lisa" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/001.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/019.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/062.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/026.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/075.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/039.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/004.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/045.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/082.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/037.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/087.webp" width="640" height="905" alt="" loading="lazy"></div>
+            <div class="pagina" aria-hidden="true"><img src="img/fichas/014.webp" width="640" height="905" alt="" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="foto-uso">
+          <img src="img/ugc/batata-doce.webp" width="720" height="1280" alt="Ficha da batata-doce com canela impressa na bancada, ao lado do pote de chips" loading="lazy">
+          <img src="img/ugc/cenoura.webp" width="720" height="1280" alt="Ficha da cenoura impressa em cima da mesa" loading="lazy">
+          <img src="img/ugc/batata.webp" width="720" height="1280" alt="Ficha da batata com páprica na tábua, com chips na mão" loading="lazy">
+        </div>
+        <p class="foto-uso-leg">abre no celular ou imprime e deixa na cozinha</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. BÔNUS ============ -->
+<section class="bonus" id="bonus">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag"><i>🎁</i>No plano completo</span>
+      <h2>3 bônus que vêm junto</h2>
+    </div>
+    <div class="bon-grid">
+      <div class="bon surge">
+        <img src="img/bonus/tabela.webp" width="600" height="848" alt="Página do bônus Tabela de Bolso da Airfryer" loading="lazy">
+        <div><span class="fita">Bônus 1</span><h3>Tabela de Bolso da Airfryer</h3><p>Corte, temperatura e tempo de cada chips numa olhada só, pra deixar do lado da airfryer.</p></div>
+      </div>
+      <div class="bon surge">
+        <img src="img/bonus/lancheira.webp" width="600" height="848" alt="Página do bônus Lancheira da Semana" loading="lazy">
+        <div><span class="fita">Bônus 2</span><h3>Lancheira da Semana</h3><p>Um potinho de chips por dia, de segunda a sexta, e o dia certo de fazer cada um.</p></div>
+      </div>
+      <div class="bon surge">
+        <img src="img/bonus/temperos.webp" width="600" height="848" alt="Página do bônus Temperos que Grudam Sem Óleo" loading="lazy">
+        <div><span class="fita">Bônus 3</span><h3>Temperos que Grudam Sem Óleo</h3><p>Pós caseiros, como o lemon pepper, e o jeito de fazer o tempero grudar no chips sem óleo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. PLANOS ============ -->
+<section class="planos" id="planos">
+  <div class="wrap">
+    <div class="centro surge">
+      <span class="tag verde"><i>🧾</i>Escolha o seu</span>
+      <h2>Pagamento único,<br>sem mensalidade</h2>
+    </div>
+    <div class="planos-grid">
+      <!-- BÁSICO R$ 17,90 -->
+      <div class="plano surge">
+        <div class="nome">Básico</div>
+        <p class="desc">Só as fichas.</p>
+        <div class="preco"><small>R$</small><span data-preco="basico">17,90</span></div>
+        <p class="unico">pagamento único</p>
+        <ul>
+          <li><span class="ok">✓</span>+100 fichas visuais de chips naturais</li>
+          <li><span class="ok">✓</span>Airfryer, forno e desidratador em cada ficha</li>
+          <li><span class="ok">✓</span>Acesso no celular e pra imprimir</li>
+          <li class="fora"><span class="no">✕</span>Bônus 1: Tabela de Bolso da Airfryer</li>
+          <li class="fora"><span class="no">✕</span>Bônus 2: Lancheira da Semana</li>
+          <li class="fora"><span class="no">✕</span>Bônus 3: Temperos que Grudam Sem Óleo</li>
+        </ul>
+        <a href="https://pay.wiapy.com/R09JmmN45I9" class="btn sec full ir-checkout" data-plano="basico">QUERO SÓ AS FICHAS</a>
+        <p class="aviso-baixo">↓ o completo leva os 3 bônus por mais R$ 10</p>
+      </div>
+      <!-- COMPLETO R$ 27,90 -->
+      <div class="plano top surge">
+        <span class="fita">⭐ Mais escolhido</span>
+        <div class="nome">Completo</div>
+        <p class="desc">As fichas + os 3 bônus.</p>
+        <p class="de">de <s>R$ <span data-preco="ancora">47</span></s> por</p>
+        <div class="preco"><small>R$</small><span data-preco="completo">27,90</span></div>
+        <p class="unico">pagamento único</p>
+        <ul>
+          <li><span class="ok">✓</span>+100 fichas visuais de chips naturais</li>
+          <li><span class="ok">✓</span>Airfryer, forno e desidratador em cada ficha</li>
+          <li><span class="ok">✓</span>Acesso no celular e pra imprimir</li>
+          <li class="bb"><span class="ok">★</span><span><b>Bônus 1:</b> Tabela de Bolso da Airfryer</span></li>
+          <li class="bb"><span class="ok">★</span><span><b>Bônus 2:</b> Lancheira da Semana</span></li>
+          <li class="bb"><span class="ok">★</span><span><b>Bônus 3:</b> Temperos que Grudam Sem Óleo</span></li>
+        </ul>
+        <a href="https://pay.wiapy.com/wRsj27MlUD" class="btn full ir-checkout" data-plano="completo">QUERO O COMPLETO<small>fichas + 3 bônus</small></a>
+        <div class="selos"><span>🔒 Compra segura</span><span>🛡️ 7 dias de garantia</span><span>⚡ Acesso na hora</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. GARANTIA ============ -->
+<section class="garantia">
+  <div class="wrap estreito">
+    <div class="gar-box surge">
+      <div class="selo-g"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>Não gostou? O dinheiro volta.</h2>
+        <p>Você tem 7 dias pra abrir as fichas e fazer o primeiro chips. Se não for pra você, é só pedir o reembolso dentro do prazo e o valor volta inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="wrap estreito">
+    <div class="centro"><span class="tag"><i>💬</i>Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Dá pra fazer na airfryer? Quantos graus e quanto tempo?</summary><p>Dá. Cada ficha traz a temperatura e o tempo daquele alimento na airfryer, no forno e no desidratador. A batata-doce, por exemplo, vai de 160 a 180 °C por 8 a 15 minutos na airfryer. A ficha também mostra o ponto de tirar, porque cada airfryer esquenta de um jeito.</p></details>
+    <details><summary>Não tenho airfryer. Serve pra mim?</summary><p>Serve. Toda ficha tem também o forno comum e o desidratador, com a temperatura e o tempo de cada um.</p></details>
+    <details><summary>Vai óleo mesmo? Fica crocante sem óleo?</summary><p>Não vai óleo. O que deixa crocante é tirar a água: fatia fina e calor no ponto. E o tempero gruda sem óleo, do jeito que o bônus 3 mostra.</p></details>
+    <details><summary>Preciso de mandolim ou fatiador?</summary><p>Não. A ficha mostra a espessura certa (de 1 a 2 mm na maioria) e como cortar fininho com faca na tábua. Se tiver fatiador, fica ainda mais rápido.</p></details>
+    <details><summary>Por que o meu sempre fica mole ou queima?</summary><p>Quase sempre é fatia grossa, cesto lotado ou tirar na hora errada. Cada ficha diz o corte, como arrumar sem amontoar e o ponto certo de tirar.</p></details>
+    <details><summary>Quanto tempo dura o chips?</summary><p>Cada ficha mostra como esfriar e guardar. Feito na airfryer ou no forno, dura alguns dias no pote bem fechado; no desidratador, bem mais.</p></details>
+    <details><summary>Pode dar pra criança?</summary><p>É o próprio alimento, sem conservante e sem óleo, ótimo pra lancheira. Para bebês e crianças bem pequenas, siga a orientação do pediatra sobre textura.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. As fichas abrem no celular e dá pra imprimir.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="wrap estreito">
+    <h2>Seu próximo chips<br>sai da sua cozinha</h2>
+    <img class="mini-mock" src="img/ugc/cenoura.webp" width="720" height="1280" alt="Ficha da cenoura impressa, com chips prontos ao lado" loading="lazy" style="height:auto;aspect-ratio:3/4;object-fit:cover">
+    <a href="#planos" class="btn ir-ancora" style="max-width:440px;margin:0 auto">QUERO AS +100 FICHAS</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>+100 Fichas Visuais de Chips Naturais Sem Óleo</b></div>
+  <div>Produto digital, entregue por e-mail.</div>
+  <div>Tempos e temperaturas são referência: cada aparelho esquenta de um jeito, confira pelo ponto ideal. Não substitui orientação médica ou nutricional.</div>
+  <div>Uso pessoal. A revenda ou o compartilhamento dos arquivos não é autorizado.</div>
+  <div>© 2026. Todos os direitos reservados.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ficha ampliada"><button type="button" id="lb-fechar">Fechar ✕</button><img id="lb-img" src="" alt=""></div>
+
+<script>
+  // ============ vídeos: tocam só quando aparecem na tela ============
+  (function () {
+    var vids = document.querySelectorAll('.passo video');
+    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); });
+    }, { threshold: .35 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+
+  // ============ carrossel: anda sozinho e dá pra arrastar com o dedo ============
+  (function () {
+    var t = document.getElementById('trilho'), e = document.getElementById('esteira');
+    if (!t || !e) return;
+    var n = e.children.length / 2, pos = 0, meio = 0, mexendo = false, volta, VEL = 0.45, arrastou = false, x0 = 0;
+    function mede() { meio = e.children[n].offsetLeft - e.children[0].offsetLeft; if (!pos) { pos = meio; t.scrollLeft = pos; } }
+    function segura(ev) { mexendo = true; clearTimeout(volta); arrastou = false; x0 = (ev && (ev.clientX || (ev.touches && ev.touches[0].clientX))) || 0; }
+    function solta() { clearTimeout(volta); volta = setTimeout(function () { pos = t.scrollLeft; mexendo = false; }, 1200); }
+    t.addEventListener('touchstart', segura, { passive: true }); t.addEventListener('touchend', solta); t.addEventListener('touchcancel', solta);
+    t.addEventListener('pointerdown', segura); t.addEventListener('pointerup', solta); t.addEventListener('pointerleave', function () { if (mexendo) solta(); });
+    t.addEventListener('pointermove', function (ev) { if (mexendo && Math.abs(ev.clientX - x0) > 8) arrastou = true; });
+    t.addEventListener('wheel', function () { segura(); solta(); }, { passive: true });
+    t.addEventListener('scroll', function () {
+      if (!meio) return;
+      if (t.scrollLeft < 2) { t.scrollLeft += meio; pos = t.scrollLeft; }
+      else if (t.scrollLeft > meio * 1.5) { t.scrollLeft -= meio; pos = t.scrollLeft; }
+      if (mexendo) pos = t.scrollLeft;
+    }, { passive: true });
+    function laco() { if (meio && !mexendo) { pos -= VEL; if (pos < 2) pos += meio; t.scrollLeft = pos; } requestAnimationFrame(laco); }
+    window.addEventListener('load', mede); window.addEventListener('resize', function () { meio = 0; pos = 0; mede(); });
+    mede(); requestAnimationFrame(laco);
+    // toque na ficha = zoom
+    var lb = document.getElementById('lb'), li = document.getElementById('lb-img');
+    e.addEventListener('click', function (ev) { var im = ev.target.closest('img'); if (!im || arrastou) return; li.src = im.src; li.alt = im.alt; lb.classList.add('on'); });
+    lb.addEventListener('click', function () { lb.classList.remove('on'); });
+  })();
+
+  // ============ entrada suave ============
+  (function () {
+    var els = document.querySelectorAll('.surge');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('vis'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, { threshold: .12, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
